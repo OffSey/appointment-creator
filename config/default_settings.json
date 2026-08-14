@@ -1,0 +1,15 @@
+{
+    "framework": "standalone",
+    "target": "standalone",
+    "locale": "en",
+    "debug": false,
+    "aceIdentifier": "appointmentcreator.use",
+    "webhooks": {
+        "adminLogs": ""
+    },
+    "notifications": {
+        "notifyJobOnCreate": true
+    },
+    "points": [],
+    "schemaVersion": 1
+}

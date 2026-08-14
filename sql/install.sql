@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `appointment_creator_bookings` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `point_id` VARCHAR(64) NOT NULL,
+  `point_label` VARCHAR(128) NOT NULL,
+  `job` VARCHAR(50) NOT NULL,
+  `requester_identifier` VARCHAR(100) NOT NULL,
+  `requester_name` VARCHAR(100) NOT NULL,
+  `contact_name` VARCHAR(100) NOT NULL,
+  `contact_phone` VARCHAR(30) DEFAULT NULL,
+  `subject` VARCHAR(255) NOT NULL,
+  `requested_at` DATETIME NOT NULL,
+  `status` ENUM('pending','completed','cancelled') NOT NULL DEFAULT 'pending',
+  `handled_by_identifier` VARCHAR(100) DEFAULT NULL,
+  `handled_by_name` VARCHAR(100) DEFAULT NULL,
+  `handled_at` DATETIME DEFAULT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_job_status` (`job`, `status`),
+  KEY `idx_point_id` (`point_id`),
+  KEY `idx_requested_at` (`requested_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,120 @@
+@use "../../styles/tokens" as *;
+
+.denied-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.denied-card {
+  @include glass;
+  @include gold-edge;
+  width: 460px;
+  padding: 22px 22px 18px;
+  animation: fade-pop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.denied-close {
+  @include button-base;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: $muted;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: $bright;
+    background: $hover;
+  }
+}
+
+.denied-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  color: $danger;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.denied-header {
+  font-size: 14px;
+  font-weight: 700;
+  color: $bright;
+  margin-bottom: 6px;
+}
+
+.denied-message {
+  font-size: 12px;
+  line-height: 1.6;
+  color: $text;
+  margin: 0 0 16px;
+  max-width: 400px;
+}
+
+.denied-label {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $muted;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.denied-ace-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border;
+  border-radius: 6px;
+  padding: 8px 8px 8px 10px;
+}
+
+.denied-ace-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+
+  &::-webkit-scrollbar {
+    display: block !important;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    display: block !important;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+  }
+
+  code {
+    font-size: 11px;
+    color: $accent-bright;
+    font-family: "Consolas", monospace;
+    white-space: pre;
+  }
+}
+
+.denied-copy {
+  @include button-base;
+  @include gold-gradient;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

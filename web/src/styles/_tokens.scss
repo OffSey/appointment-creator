@@ -1,0 +1,94 @@
+$bg: rgba(10, 9, 7, 0.94);
+$panel: rgba(16, 14, 11, 0.97);
+$panel-alt: rgba(22, 19, 14, 0.9);
+$border: rgba(212, 175, 90, 0.14);
+$hover: rgba(212, 175, 90, 0.08);
+$text: rgba(255, 250, 240, 0.62);
+$bright: rgba(255, 252, 245, 0.94);
+$muted: rgba(255, 250, 240, 0.32);
+$accent: #d4a24a;
+$accent-bright: #f0c674;
+$accent-dim: #8a6a2f;
+$danger: #ef5350;
+$success: #4caf80;
+
+@mixin glass {
+  background: $panel;
+  border: 1px solid $border;
+  border-radius: 10px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.7),
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(212, 162, 74, 0.04),
+    inset 0 1px 0 rgba(255, 232, 180, 0.03);
+}
+
+@mixin field {
+  background: rgba(255, 245, 220, 0.03);
+  border: 1px solid $border;
+  border-radius: 6px;
+  color: $bright;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+
+  &:focus {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px rgba(212, 162, 74, 0.14);
+  }
+
+  &::placeholder {
+    color: $muted;
+  }
+}
+
+@mixin button-base {
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease, opacity 0.1s ease;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+@mixin gold-edge {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 162, 74, 0.3), transparent);
+    pointer-events: none;
+  }
+}
+
+@mixin gold-gradient {
+  background: $accent;
+  color: #1a1305;
+
+  &:hover {
+    background: $accent-bright;
+  }
+}
+
+@keyframes fade-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

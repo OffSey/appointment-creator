@@ -1,0 +1,110 @@
+@use "../../styles/tokens" as *;
+
+.booking-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+}
+
+.booking-card {
+  @include glass;
+  @include gold-edge;
+  width: 360px;
+  padding: 16px;
+  animation: fade-pop 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booking-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.booking-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: $bright;
+}
+
+.booking-close {
+  @include button-base;
+  background: transparent;
+  color: $muted;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: $bright;
+    background: $hover;
+  }
+}
+
+.booking-point-label {
+  font-size: 11px;
+  color: $accent-bright;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.booking-field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $muted;
+    font-weight: 600;
+  }
+
+  textarea,
+  input {
+    @include field;
+    resize: none;
+  }
+}
+
+.booking-error {
+  font-size: 11px;
+  color: $danger;
+  margin-bottom: 10px;
+}
+
+.booking-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.booking-btn {
+  @include button-base;
+  flex: 1;
+  padding: 9px 0;
+  font-size: 12px;
+
+  &.primary {
+    @include gold-gradient;
+  }
+
+  &.secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: $text;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+}

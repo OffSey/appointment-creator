@@ -1,0 +1,24 @@
+html {
+    color-scheme: normal !important;
+}
+
+body {
+    overflow: hidden !important;
+    user-select: none;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100vh;
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#root {
+    height: 100%;
+    background: transparent !important;
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb {
+    display: none;
+}

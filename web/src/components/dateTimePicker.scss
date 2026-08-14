@@ -1,0 +1,124 @@
+@use "../styles/tokens" as *;
+
+.dtp-root {
+  position: relative;
+}
+
+.dtp-trigger {
+  @include field;
+  @include button-base;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: $bright;
+  background: rgba(255, 255, 255, 0.04);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.dtp-placeholder {
+  color: $muted;
+}
+
+.dtp-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  @include glass;
+  padding: 12px;
+  width: 240px;
+  animation: fade-pop 0.1s ease;
+}
+
+.dtp-month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $bright;
+  text-transform: capitalize;
+
+  button {
+    @include button-base;
+    background: transparent;
+    color: $muted;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+
+    &:hover {
+      color: $bright;
+      background: $hover;
+    }
+  }
+}
+
+.dtp-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 4px;
+
+  span {
+    font-size: 9px;
+    text-align: center;
+    color: $muted;
+    text-transform: uppercase;
+  }
+}
+
+.dtp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.dtp-day {
+  @include button-base;
+  background: transparent;
+  color: $text;
+  font-size: 11px;
+  padding: 6px 0;
+  border-radius: 5px;
+
+  &:hover:not(:disabled) {
+    background: $hover;
+    color: $bright;
+  }
+
+  &.selected {
+    @include gold-gradient;
+  }
+
+  &:disabled {
+    color: $muted;
+    opacity: 0.3;
+  }
+}
+
+.dtp-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-top: 1px solid $border;
+  padding-top: 10px;
+
+  span {
+    color: $muted;
+    font-size: 11px;
+  }
+}
+
+.dtp-time-select {
+  width: 64px;
+}
